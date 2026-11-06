@@ -30,4 +30,23 @@ Notes
 
 ***Algorithm should be separate from the task***
 
-_Week 2: Placeholder_ 
+_Week 2: Genetic Algorithms_
+
+This week the goal is for us to become acquainted with Genetic Algorithms, and start designing one of our own to complete simple problems like OneMax and the knapsack problem. 
+
+***As a team we spent time on Monday and Friday this week planning out and designing a Genetic Algorithm designed to try and find the "optimal" individual for the OneMax problem***
+
+***We saw that our "target" stopping condition (AKA an Individual who's Genome was all 1's was created) was being hit after a certain number of runs, but we also noted that we'd need to set a `max_generations` value to make sure there was a stopping condition in case an Individual that hit our target wasn't produced***
+
+_Genetic Programming Introduction_
+
+During the Friday afternoon session we got an introduction to Genetic Programming. Below are some notes we took during the session.
+
+***Two main properties of GP: Sufficiency and Closure***
+`Suffiency: The function and terminal sets together must be able to find a solution to the problem`
+
+`Closure: Every function node must be able to accept the outputs of any other functions nodes in thre tree without raising an error`
+
+***In terms of comparing GP with GA, GA seems to be trying to optimise the values when you already have the structure of the solution, whereas GP is the inverse, trying to optimise the structure when you already have the values. Nice for mental model.*** 
+
+***For crossover points, any random function nodes on either tree can be selected as the crossover point. Thanks to the closure principle, both nodes should be able to accept the outputs of the nodes 'above' them in the tree, so there should be no issue choosing the crossover points at random.***
