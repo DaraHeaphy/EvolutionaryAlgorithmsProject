@@ -184,3 +184,20 @@ Genome: `58 183 74 22 98 41 129 205 66 150`
 ***Options: mark the individual invalid and give it the worst fitness, or "wrap" - go back to the start of the genome and keep reading codons (O'Neill & Ryan 2001). Wrapping normally has a limit on how many times it can happen.***
 
 ***Would wrapping save this one? No - checked with a script (`exercises/ge_mapper.py`) and it still hadn't finished after 3 wraps. Re-reading the same codons keeps picking the recursive option, so it just grows forever. That's why you cap the number of wraps and mark it invalid after that.***
+
+====================================================================================================
+
+_Project Proposal: Fantasy Premier League Squad Selection (16/11)_
+
+***Idea: use our GA to pick the best 15-player FPL squad (2 GK, 5 DEF, 5 MID, 3 FWD) within the £100m budget. It's basically a constrained knapsack problem, so it builds directly on the knapsack code we already have. We both play FPL, which makes it interesting for us.***
+
+***Related work: Aribo (2024) used a GA for FPL team selection on the 2023-24 season (MSc thesis, NOVA IMS). Ramezani & Dinh used integer programming on the same season - an ILP solution gives us the true optimum to measure our GA against.***
+
+***Data: vaastav/Fantasy-Premier-League on GitHub - free historical player data and points for each season.***
+
+***Benchmarks: FPL seasons as our sports problems, plus Pisinger's knapsack instances as the external benchmark with published results. Baselines: random search and a hill climber.***
+
+***Possible enhancement: a repair operator for squads that break the budget/position rules, compared against our current penalty approach (ablation).***
+
+***Risks: getting the constraint handling right, and making sure we only use data that was available before each gameweek (no lookahead).***
+
