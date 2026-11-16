@@ -120,3 +120,9 @@ _Progress & Design Decisions (15/11)_
 ***Tournament selection: the slides describe picking the two best from one tournament; we run two separate tournaments of size 3, one per parent. Need to justify (Goldberg & Deb 1991).***
 
 ***Open decision: GA vs GP for the project. Leaning GA since the code and benchmarks (IOHprofiler, Pisinger knapsack) are already lined up, but waiting until later to decide.***
+
+
+_Week 4: Grammatical Evolution 
+
+
+James mentioned that it was appropriate to choose a problem that already exists and that you do not have to come up with a completely unique problem, you do however need to justify why you chose your problem and wnhy it's intersting for our group.
