@@ -133,4 +133,54 @@ Working on practising the mapping covered in the lecture, will add notes below a
 
 ***When expanding the leftmost non-terminal in GE, the production chosen is at position (next codon mod number of options in that rule), counting from 0. Rules with only one option are applied without using a codon***
 
+*GE Mapping Exercise - Questions & Answers*
 
+Used the grammar from the lecture: `<expr> ::= <expr><op><expr> | <var>`, `<op> ::= + | - | x | /`, `<var> ::= <prc> | <input>`, `<input> ::= a | b`, `<prc> ::= 0.0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5`. 8-bit codons.
+
+Genome: `58 183 74 22 98 41 129 205 66 150`
+
+**Q: Map the genome. What's the phenotype?**
+
+***`0.4 x b`, using 8 codons.***
+
+![GE mapping table](images/ge_mapping_table.png)
+
+***Mistakes we made along the way: counting options from 1 instead of 0 (mod result 1 = the 2nd option), and only writing the replaced bit in the "expression so far" column - you have to swap the leftmost non-terminal and carry the rest of the expression forward. Terminals like `0.4` don't get angle brackets.***
+
+**Q: What do the full tree and the collapsed (GP-style) tree look like?**
+
+***Full tree: one root `<expr>` with three children `<expr>`, `<op>`, `<expr>`. Under them: `<var> -> <prc> -> 0.4`, `<op> -> x`, `<var> -> <input> -> b`. Collapsed tree: the non-terminals disappear, so `x` is the root with children `0.4` and `b`. Non-terminals are just scaffolding for building the expression.***
+
+**Q: How many codons were used and what happens to the rest?**
+
+***8 used, so 66 and 150 don't matter for this individual - every leaf is a terminal, so the mapping is complete. The unused codons are the "unused tail" (non-coding region). They can still matter later: crossover can move them into the coding part, or an earlier mutation can make the tree bigger so they get used.***
+
+**Q: Add `<start> ::= <expr>` as the first rule. What changes?**
+
+***Nothing in the phenotype. The start symbol becomes `<start>`, but it only has one option, so it's applied without using a codon - 58 still goes to `<expr>`. Single-option rules are "free".***
+
+**Q: What happens with these mutations? (a) flip the lowest bit of codon 1, (b) flip the highest bit of codon 1, (c) flip the lowest bit of codon 8**
+
+***(a) 58 -> 59, which is odd, so step 1 picks `<var>` and the whole thing changes: phenotype becomes just `a` using 3 codons. Every later codon gets read by a different rule - the "ripple effect".***
+
+***(b) 58 -> 186, still even, so nothing changes - a neutral mutation. Only the lowest bit decides odd/even. (It would matter if the codon was read by the 6-option rule, since 128 mod 6 = 2.)***
+
+***(c) 205 -> 204, even, so `b` becomes `a`: phenotype `0.4 x a`. Small, local change because it was the last codon used - nothing after it to ripple into.***
+
+***Takeaway: in our GA a flipped bit always changes exactly one thing. In GE the same flip can do nothing, change one leaf, or rebuild the whole program depending on where it lands. Early codons are the most sensitive.***
+
+**Q: Redundancy - how many codons pick `x`, and can different genomes give the same phenotype?**
+
+***`x` is option 2 of 4, so any codon with remainder 2 when divided by 4 (2, 6, 10 ... 254). Remainders cycle every 4 numbers, so 256 / 4 = 64 codons pick `x`.***
+
+***Different genomes giving `a`: `59 183 74` and `13 7 100` both work - all that matters is odd, odd, even. Lots of genomes map to the same program.***
+
+***Good or bad? Bit of both. Good: neutral mutations let the genome change without losing fitness, and that hidden variation can become useful later. Bad: the search space is much bigger than the number of distinct programs, and some mutations do nothing, which could waste evaluations. Also a small bias when the number of options doesn't divide 256 evenly (6 options -> four constants get 43 codons, two get 42).***
+
+**Q: Map `38 142 7 201 95 163 64 226 18 33 58 151`. What happens?**
+
+***It runs out of codons before the tree is finished. After all 12 codons we have `b / 0.1 <op> <expr> <op> <expr> <op> <expr> <op> <expr>` - still 8 non-terminals left. Too many even codons read by `<expr>` keep picking `<expr><op><expr>`, so the tree keeps growing instead of closing off.***
+
+***Options: mark the individual invalid and give it the worst fitness, or "wrap" - go back to the start of the genome and keep reading codons (O'Neill & Ryan 2001). Wrapping normally has a limit on how many times it can happen.***
+
+***Would wrapping save this one? No - checked with a script (`exercises/ge_mapper.py`) and it still hadn't finished after 3 wraps. Re-reading the same codons keeps picking the recursive option, so it just grows forever. That's why you cap the number of wraps and mark it invalid after that.***
