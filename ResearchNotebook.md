@@ -126,3 +126,11 @@ _Week 4: Grammatical Evolution
 
 
 James mentioned that it was appropriate to choose a problem that already exists and that you do not have to come up with a completely unique problem, you do however need to justify why you chose your problem and wnhy it's intersting for our group.
+
+Working on practising the mapping covered in the lecture, will add notes below as I go:
+
+***A codon is a fixed-size chunk of the genome read as an integer, which picks an option from whichever grammar rule is being applied when the codon comes up next***
+
+***When expanding the leftmost non-terminal in GE, the production chosen is at position (next codon mod number of options in that rule), counting from 0. Rules with only one option are applied without using a codon***
+
+
