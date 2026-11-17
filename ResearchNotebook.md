@@ -201,3 +201,44 @@ _Project Proposal: Fantasy Premier League Squad Selection (16/11)_
 
 ***Risks: getting the constraint handling right, and making sure we only use data that was available before each gameweek (no lookahead).***
 
+====================================================================================================
+
+_Reading: GE Initialisation Papers (17/11)_
+
+*Ryan & Azad (2003) - Sensible Initialisation in Chorus (EuroGP 2003)*
+
+**Claim:** ***A ramped half-and-half style initialisation ("sensible initialisation") gives better starting populations than random genomes in a grammar-based EA (Chorus).***
+
+**Methods:**
+- ***Label each grammar rule as recursive or not, and record the minimum depth it needs to finish.***
+- ***Build trees directly from the grammar with Grow and Full (depths 5, 10, 15), recording the choices as the genome.***
+- ***Compared with random initialisation on quartic regression, Santa Fe ant and 6-multiplexer: 100 runs, population 500, 250 generations.***
+
+**Results:**
+- ***Random initialisation left 43-61% of individuals unable to finish mapping; sensible initialisation left almost none.***
+- ***Higher average fitness (especially early on) and better success rate on regression and multiplexer.***
+- ***On Santa Fe ant, random initialisation won in the long run. Tree depth made little difference.***
+
+**Deductions:**
+- ***The gains come from more valid individuals plus more structural diversity.***
+- ***A broad spread of valid individuals matters more than the exact depth.***
+- ***The ant result reflects a weak benchmark (and success measure) rather than a flaw in the method.***
+
+*Nicolau (2017) - Understanding Grammatical Evolution: Initialisation (GPEM 18(4))*
+
+**Claim:** ***Depth-based initialisation (including sensible initialisation) suits linear GE poorly; size-based PTC2 is the best option.***
+
+**Methods:**
+- ***Compared six initialisers (RND, RVD, SI, PIGrow, PTC2, PTC2D), first by analysing the populations they create, then by full runs.***
+- ***16 regression and classification benchmarks, 42 grammars, 100 runs each, ranked by how quickly each matched the best result at generation 50.***
+
+**Results:**
+- ***PTC2 had the best and most consistent rank, and always caught up by generation 100.***
+- ***RVD (random, with invalids and duplicates removed) was a strong second.***
+- ***SI and PIGrow performed worst, and removing duplicates didn't help them. SI only did better on the Boolean problems.***
+
+**Deductions:**
+- ***Ramping by depth gives a narrow range of sizes, bushy trees and duplicates, which evolve badly under GE's linear operators.***
+- ***PTC2 is the recommended default for GE when there's no domain knowledge; RVD is the easy compromise.***
+
+***Takeaway for us: our GE mapper currently assumes plain random genomes (RND). Adding RVD would only take a few lines if we end up using GE.***
