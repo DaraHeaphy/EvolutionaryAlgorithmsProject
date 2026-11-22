@@ -201,6 +201,36 @@ _Project Proposal: Fantasy Premier League Squad Selection (16/11)_
 
 ***Risks: getting the constraint handling right, and making sure we only use data that was available before each gameweek (no lookahead).***
 
+*Review of the FPL idea against the project spec (17/11)*
+
+***Literature: there isn't much. Most EA work on FPL is theses and blog posts, and the serious work uses integer programming or MDPs (e.g. Matthews et al., AAAI 2012), not GAs. Our published-results comparison would have to come from Pisinger, not FPL. Still need to double-check the Aribo and Ramezani & Dinh references.***
+
+***GA/GP/GE: picking a squad is a natural GA problem, but it isn't a program or expression, so forcing GP or GE onto it would look artificial. The only natural way in is to evolve a points-prediction formula with GP/GE (symbolic regression on player stats) and let the GA pick the squad from it. That's a lot of extra work before 04/12. The spec only asks for "an EA", though, so a strong GA on its own would still be fine.***
+
+***Other concerns: picking a squad in hindsight is easy for integer programming (solved exactly in seconds), so expect "why use a GA at all?" at interview. Several FPL seasons plus knapsack may not count as 3 problems with "varied characteristics". Getting and cleaning the data eats into time we need for 30 runs, stats and the parameter study.***
+
+***Takeaway: FPL is workable as a GA project, but it's thin on literature and weak for showing off GP/GE. We should look at other ideas before committing to it for Assignment 01.***
+
+====================================================================================================
+
+_Project Idea: Exam Timetabling (19/11)_
+
+***Idea: assign every exam to a time slot so that no student has two exams at the same time (hard constraint), while spreading each student's exams out as much as possible (soft constraint). It's a real problem every university has to solve each term.***
+
+***Benchmark: the Carter/Toronto exam timetabling instances (e.g. car91, hec92, sta83, yor83) - real university data, used for ~30 years, so best-known results are published for every instance. The standard cost is the "proximity cost": a student with exams 1, 2, 3, 4 or 5 slots apart adds 16, 8, 4, 2 or 1, summed over all students and divided by the number of students. Lower is better.***
+
+***GA role: evolve the timetable directly. Each individual is a whole timetable (one gene per exam, the value is its slot), not a student - the students are just fixed data used to score it. Clashes are handled with a penalty or a repair operator, so our planned penalty-vs-repair ablation carries straight over.***
+
+***GP role: evolve the rule that builds a timetable instead of the timetable itself. A builder takes the unscheduled exam with the highest score under the rule and puts it in its best clash-free slot, until all exams are placed. The rule is a tree built from exam features like number of conflicts, number of students and number of free slots left. Hand-made rules like "most conflicted exam first" are the baselines. Bader-El-Den, Poli & Fatima (2009) did this with grammar-based GP.***
+
+***GE role: evolve the same kind of rule, but from an integer genome mapped through a grammar (like our GE mapper). The genome is evolved with GA operators and decodes into a GP-style program, so GE ties all three together. Sabar et al. used a GE hyper-heuristic on the same Carter instances.***
+
+***Worked toy example (5 exams, 6 students, 4 slots): a GA crossover + one mutation reached the optimal timetable (cost 12.67 per student), while the hand-made rule gave 16.0 and our GP and GE rules both gave 14.0. One parent looked perfect on proximity but had a clash, which showed the clash penalty has to dominate the fitness.***
+
+***Why it's interesting: the GA finds one good timetable but has to start again for every instance, while a GP/GE rule can be trained on some instances and tested on unseen ones. "Evolve the solution or evolve the algorithm?" is a good question to analyse, and all three can be compared on the same instances against published results.***
+
+***Concerns: a large instance like car91 (543 exams) makes the GA's search space huge, and the timetable builder for GP/GE is extra code. Still need to check that the papers above report per-instance results we can match.***
+
 ====================================================================================================
 
 _Reading: GE Initialisation Papers (17/11)_
