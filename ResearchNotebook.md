@@ -282,3 +282,19 @@ _Second Thoughts: Exam Timetabling (24/11)_
 ***What we'd like to keep from it: the general shape of the problem (putting events into time slots with hard and soft constraints), the penalty-vs-repair comparison, and having real benchmark instances with published results.***
 
 ***Takeaway: look for a timetabling problem that keeps all of that but that other groups aren't doing, and focus on a GA.***
+
+====================================================================================================
+
+_Project Idea: Sports Fixtures (24/11)_
+
+***Looking into sports fixtures instead. It's basically the same kind of problem as exam timetabling - instead of putting exams into slots, we're putting games into rounds - but it's a lot less crowded and it's more interesting for us since we both follow sport.***
+
+***The standard version is the Travelling Tournament Problem (TTP). Every team plays every other team twice, once at home and once away (a "double round robin"), and every team plays exactly once per round. With n teams that's 2(n-1) rounds, so 6 rounds for 4 teams and 18 for 10.***
+
+***Hard constraints: no team can have more than 3 home or away games in a row ("AtMost"), and two teams can't play each other in back-to-back rounds ("NoRepeat").***
+
+***Fitness: total distance travelled by all teams across the season - lower is better. Teams start at home, travel between away games without going home in between, and return home at the end.***
+
+***Benchmarks: from a first look there are standard TTP instances (the "NL" instances, based on real US baseball teams) with best-known results kept online, and a timetabling competition on sports fixtures (ITC2021). Need to look into the literature properly before committing.***
+
+***Initial thought on the GA side: each individual would be a whole season's fixture list, same as an individual being a whole timetable in the exam idea. The tricky part will be making sure the fixture list is actually a valid round robin.***
