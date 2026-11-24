@@ -272,3 +272,13 @@ _Reading: GE Initialisation Papers (17/11)_
 - ***PTC2 is the recommended default for GE when there's no domain knowledge; RVD is the easy compromise.***
 
 ***Takeaway for us: our GE mapper currently assumes plain random genomes (RND). Adding RVD would only take a few lines if we end up using GE.***
+
+====================================================================================================
+
+_Second Thoughts: Exam Timetabling (24/11)_
+
+***We're having second thoughts about going with pure exam timetabling. A few other groups in the class are doing exam timetabling on the Carter instances too, so our project wouldn't stand out much. We want ours to be a bit more unique.***
+
+***What we'd like to keep from it: the general shape of the problem (putting events into time slots with hard and soft constraints), the penalty-vs-repair comparison, and having real benchmark instances with published results.***
+
+***Takeaway: look for a timetabling problem that keeps all of that but that other groups aren't doing, and focus on a GA.***
