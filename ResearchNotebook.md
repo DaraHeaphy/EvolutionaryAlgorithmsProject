@@ -298,3 +298,27 @@ _Project Idea: Sports Fixtures (24/11)_
 ***Benchmarks: from a first look there are standard TTP instances (the "NL" instances, based on real US baseball teams) with best-known results kept online, and a timetabling competition on sports fixtures (ITC2021). Need to look into the literature properly before committing.***
 
 ***Initial thought on the GA side: each individual would be a whole season's fixture list, same as an individual being a whole timetable in the exam idea. The tricky part will be making sure the fixture list is actually a valid round robin.***
+
+====================================================================================================
+
+_Literature: Sports Timetabling (24/11)_
+
+***Easton, Nemhauser & Trick (2001) - "The Traveling Tournament Problem: Description and Benchmarks" (PATAT, Springer LNCS). This is the paper that defined the TTP, based on scheduling Major League Baseball to cut down on travel. It introduced the NL instances (real National League team locations). Michael Trick's website has kept track of the best-known results for these for over 20 years, so this is our external benchmark with published results.***
+
+***Khelifa, Boughaci & Aimeur - a GA for the TTP with a new crossover operator, a constructive algorithm to build starting schedules and a heuristic for ordering the rounds. They report beating earlier methods on all the NL instances. Good one to compare against since it's a GA like ours.***
+
+***Biajoli & Lorena (2006) - a GA combined with simulated annealing on the "mirrored" TTP (the second half of the season is the first half again with home/away swapped). There's also a GA with a swapping method on the same variant (arXiv 1704.04879).***
+
+***Verduin et al. (2023, 2024) - "Too Constrained for Genetic Algorithms, too Hard for Evolutionary Computing: the Traveling Tournament Problem". They argue the constraints are so tight that you can barely generate a valid schedule at random, which makes standard GAs hard to apply. This is a really useful paper for us - it's a critical view we can argue with, and it tells us the representation is the most important design decision.***
+
+***Anagnostopoulos et al. (2006) - TTSA, a simulated annealing approach that's one of the strongest methods on the TTP. Its moves (swap two teams, swap two rounds, swap home/away) could work as our mutation operators. Still need to double-check this reference.***
+
+***Van Bulck & Goossens (2023) - "The International Timetabling Competition on Sports Timetabling (ITC2021)", European Journal of Operational Research 308(3). Double round robin instances with lots of different constraint types. Most of the strong entries used simulated annealing, iterated local search or fix-and-optimize. Probably too much work to fit in before 04/12 (XML format, lots of constraint types), so it's an optional extra.***
+
+***We like the idea - there's plenty of literature, there's a proper benchmark with best-known results, and a GA fits it well. It also answers the "why not just use integer programming?" question that FPL had, because the TTP is hard enough that some of the bigger instances still don't have proven optimal solutions.***
+
+***Representation: we looked at two options. (1) Store the fixture list directly as a table (teams x rounds) - this can reach any schedule, but random tables are almost never valid and normal crossover breaks it, so it needs custom operators and repair (the problem Verduin et al. describe). (2) The "circle method" - a standard template that always gives a valid round robin. The genome stores a permutation of the teams (which team goes in which spot in the template), a permutation of the rounds (what order they're played in) and home/away bits. Every genome decodes to a valid round robin, so normal permutation crossover (OX/PMX) and swap mutation just work.***
+
+***We're going with the circle method - it's much less risky with the deadline and fits our existing GA. The downside is that it can't reach every possible fixture list (for bigger leagues there are lots of structurally different round robins and the template only gives one kind), so the true optimum might be out of reach. We'll mention that as a limitation. AtMost/NoRepeat can still be broken, so we'll handle them with a penalty or repair - which gives us our penalty-vs-repair comparison again.***
+
+***Possible benchmarks: NL4-NL10 (different sizes), the CIRC instances (made-up circular distances, also on Trick's site) and a real league we build ourselves (e.g. League of Ireland with real distances). Baselines: random search and a hill climber. Interesting experiment: run the GA with and without crossover to test the Verduin et al. claim.***
