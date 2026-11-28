@@ -2,6 +2,7 @@ from GeneticAlgorithm.config import Config
 from GeneticAlgorithm.cycle import SteadyStateGA
 from GeneticAlgorithm.problems.onemax import OneMax
 from GeneticAlgorithm.problems.knapsack import Knapsack
+from GeneticAlgorithm.problems.ttp import TTP, TTPInstance
 
 def run_onemax():
     print("\n=== OneMax ===")
@@ -27,6 +28,20 @@ def run_knapsack():
           "| Value:", problem.total_value(best.genome))
 
 
+def run_ttp(name: str = "NL6", budget: int = 20000, seed: int = 1):
+    print(f"\n=== Travelling Tournament Problem: {name} ===")
+    problem = TTP(TTPInstance.load(name))
+    config = Config(population_size=100, mutation_rate=1.0, max_evaluations=budget, seed=seed, verbose=False)
+    best = SteadyStateGA(problem, config).run()
+    sc = problem.score(best.genome)
+    print(f"distance {sc['distance']} (best known {problem.instance.best_known}) | "
+          f"AtMost breaks {sc['atmost']} | NoRepeat breaks {sc['norepeat']}")
+    opp, home = problem.decode(best.genome)
+    for t in range(problem.n):
+        print(f"team {t:2d}: " + " ".join(f"{'+' if home[t][s] else '@'}{opp[t][s]}" for s in range(problem.slots)))
+
+
 if __name__ == "__main__":
     run_onemax()
     # run_knapsack()
+    run_ttp()
