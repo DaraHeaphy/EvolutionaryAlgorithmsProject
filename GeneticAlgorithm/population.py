@@ -12,7 +12,7 @@ class Population:
 
     @classmethod
     def initialise(cls, size: int, problem: Problem) -> "Population":
-        pop = cls([Individual.random(problem.genome_length) for _ in range(size)])
+        pop = cls([Individual(problem.random_genome()) for _ in range(size)])
         for ind in pop.individuals:
             ind.fitness = problem.evaluate(ind.genome)
         return pop
