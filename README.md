@@ -68,3 +68,8 @@ All distances are minimised: lower is better.
 NL distance matrices and best-known values are from the RobinX travel repository
 (https://www.robinxval.ugent.be/RobinX/travelRepo.php), the successor to Michael Trick's
 TTP benchmark site; instances defined by Easton, Nemhauser & Trick (2001).
+
+### Documentation
+- [Design document](docs/design.md): architecture, representation, fitness, operators, parameters, links to the literature, changes from Assignment 01, and the AI usage declaration (Appendix A)
+- [Test report](docs/test_report.md): related work, benchmarks, unit tests, results, statistical tests, sensitivity study, comparison with the literature and limitations
+- Results behind the report: `results/main`, `results/sensitivity`, `results/atmost2`, `results/full_budget`
