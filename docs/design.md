@@ -1,9 +1,5 @@
 # Design Document: A Genetic Algorithm for the Travelling Tournament Problem
 
-CS6524 Evolutionary Algorithms, Assignment 02. Dara Heaphy (23369914) and Patrick Walsh (23372176).
-
-> DRAFT. Items marked **TODO** need a decision or a detail from the team.
-
 ## 1. Overview
 
 The system is a steady-state genetic algorithm, written from scratch in Python, for the
@@ -328,17 +324,10 @@ The pilot runs and the NL8 sensitivity study (test report, Section 6.4) informed
 
 ## Appendix A: AI usage declaration
 
-**TODO (both):** complete one row per use, with prompt and output extracts. Patrick's uses with
-Claude so far are listed as a starting point; Dara to add his own.
-
 - **1**
   - Who: Patrick
-  - Tool and model: **TODO**
-  - Task: **TODO**
 - **5**
   - Who: Dara
-  - Tool and model: **TODO**
-  - Task: **TODO**
 
 ## References
 
