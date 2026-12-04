@@ -2,7 +2,6 @@
 
 CS6524 Evolutionary Algorithms, Assignment 02. Dara Heaphy (23369914) and Patrick Walsh (23372176).
 
-> DRAFT. Sections marked **TODO** need a decision or a check against a source.
 
 ## 1. Summary
 
@@ -35,9 +34,9 @@ double round robin. Over 30 seeded runs per configuration on eight benchmark ins
   - Benchmarks: Defined the NL instances (real US National League distances)
   - What they report: Total distance; the instances became the standard test set
 - **Anagnostopoulos et al. (2006), TTSA**
-  - Method: Simulated annealing over feasible and infeasible schedules with an adaptive penalty
-  - Benchmarks: NL and other TTP instances
-  - What they report: Best and mean total distance over runs, run time; many best-known values came from this line of work
+  - Method: Simulated annealing; the round robin is a hard constraint and AtMost / NoRepeat are penalised soft constraints; five move types including partial swaps; adaptive penalty (strategic oscillation) and reheats
+  - Benchmarks: NL8 to NL16 (NL6 left out because TTSA always solves it)
+  - What they report: Best, worst, mean and standard deviation of distance over 50 runs, and CPU time; improved every best-known value for 10 or more teams at the time
 - **Biajoli & Lorena (2006)**
   - Method: GA + simulated annealing; population seeded by the polygon (circle) method
   - Benchmarks: Mirrored TTP instances
@@ -500,27 +499,66 @@ as a share of the 10,000 x n budget):
 
 ## 7. Comparison with the literature
 
-- **Best-known values.** Our GA matches the NL4 optimum in every run. On NL6 the median gap is
-  3%; on NL8 and NL10 it is 14% and 20%, and on CIRC8 and CIRC10 17% and 26%.
-- **Conditions are not matched.** The best-known values come from specialised methods (for
-  example TTSA and exact or hybrid approaches) given far more computation than our 20,000 to
-  50,000 evaluations per run. Our gaps therefore show where a plain, standard-operator GA stands
-  under a small fixed budget, not a like-for-like ranking. Section 6.6 also shows that simply
-  giving our GA more evaluations would not close the gap. **TODO:** state the budgets or run
-  times reported by Anagnostopoulos et al. (2006) and Khelifa et al. (2020) for the NL instances.
-- **Khelifa et al. (2020).** **TODO:** their reported NL results, and whether their "all NL
-  instances" claim refers to the standard or the unconstrained TTP. Their GA differs from ours in
-  a constructive starting schedule, a problem-specific crossover and a round-ordering heuristic,
-  so a gap between us and them is expected and is evidence that problem-specific operators matter.
-- **Verduin et al. (2023).** Our encoding removes their main objection (random schedules are
-  almost never valid): every individual is a valid round robin and every GA run ended feasible.
-  But our crossover ablation found no benefit from recombination, so our results agree with the
-  practical part of their claim: on the TTP, the population helps but standard crossover does not.
+### Against TTSA (Anagnostopoulos et al., 2006)
+
+- **NL8**
+  - TTSA best / mean over 50 runs: 39,721 / 39,721 (every run optimal)
+  - TTSA mean CPU time per run: 1,639 s
+  - Our GA best / median over 30 runs: 43,014 / 45,144
+  - Our GA mean time per run: 8.7 s
+- **NL10**
+  - TTSA best / mean over 50 runs: 59,583 / 59,606
+  - TTSA mean CPU time per run: 40,269 s (about 11 hours)
+  - Our GA best / median over 30 runs: 67,136 / 71,358
+  - Our GA mean time per run: 34.3 s
+
+TTSA's times are on a 1.5 GHz AMD Athlon from the early 2000s, ours on a modern laptop, so
+time is only a rough guide, but the difference in effort is several orders of magnitude: TTSA
+cools very slowly and is restarted repeatedly by reheats, while our runs stop at 40,000 to
+50,000 evaluations. TTSA's NL10 best (59,583) has since been improved to the current best-known
+59,436 (Langford, reported in their Table 9 and on RobinX).
+
+**The comparison that matters most is about moves, not budget.** TTSA uses the same split as our
+encoding: the double round robin is a hard constraint that every candidate satisfies, and AtMost
+and NoRepeat are penalised. Its three simple moves (SwapHomes, SwapRounds, SwapTeams) are the
+three moves our GA uses. The authors report that these three moves alone are not enough to
+explore the whole search space and lead to suboptimal solutions on larger instances; they add
+two partial-swap moves to make the search space better connected. This matches what we see in
+Section 6.6: all our methods stop improving early, and the gap grows with instance size. Our
+encoding cannot express the partial swaps, because they break the circle-method structure, so
+our neighbourhood is the restricted one TTSA found insufficient. This gives a concrete,
+literature-backed reason for our gap beyond the budget, and supports the direct encoding with
+richer moves as future work.
+
+TTSA also explores infeasible schedules with an adaptive penalty, where we use a fixed one. Our
+sensitivity study (Section 6.4) found results insensitive to the fixed weight between 1x and 16x,
+and every GA run ended feasible, so the penalty is not what limits us.
+
+### Against Khelifa et al. (2020)
+
+We could not access the full text of Khelifa et al. (2020), so we cannot compare numbers or
+budgets directly; this is a limitation of our comparison. From the abstract, their method has
+three parts: a constructive start that builds a low-travel schedule, a GA with a problem-specific
+crossover, and a heuristic for ordering the rounds. They report results comparable to the state
+of the art on the standard TTP and better on the unconstrained version. Our GA has none of these
+problem-specific parts, and our crossover ablation found standard crossover adds nothing; their
+reported success with a crossover designed for the TTP suggests that the operator, not the
+population, is what made the difference in their GA.
+
+### Against Verduin et al. (2023)
+
+Our encoding removes their main objection (random schedules are almost never valid): every
+individual is a valid round robin and every GA run ended feasible. But our crossover ablation
+found no benefit from recombination on any of the eight instances, so our results agree with the
+practical part of their claim: on the TTP, the population helps but standard crossover does not.
 
 ## 8. Limitations
 
 - **Budget:** 5,000 x n evaluations is small compared with published runs (Section 7), although
   Section 6.6 shows more evaluations alone would not close the gap for this GA.
+- **Literature comparison:** TTSA's results come from far longer runs on different hardware, so they
+  bound what is achievable rather than offering a matched comparison; and we could not access the full
+  text of Khelifa et al. (2020), so their GA is compared only qualitatively.
 - **Repair is not charged for its attempts**, which favours GA-repair in Section 6.3.
 - **NL4 is too small to separate the methods**: even random search solves it.
 - **Reachability vs convergence:** the circle-method encoding reaches one structural family of

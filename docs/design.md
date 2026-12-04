@@ -206,7 +206,7 @@ per child), chosen at random from the three moves of TTSA (Anagnostopoulos et al
   - Genome change: flip one bit of `home_bits`
   - Effect on the schedule: a pair swaps venues in both legs
 
-TTSA's partial swaps are not used: they would break the circle-method structure.
+TTSA's two partial-swap moves are not used: they would break the circle-method structure. Anagnostopoulos et al. (2006) report that the three simple moves alone do not explore the whole search space and lead to suboptimal solutions on larger instances, which is a cost of our encoding (see the test report, Sections 6.6 and 7).
 
 ### Replacement
 
