@@ -63,7 +63,7 @@ flowchart LR
     subgraph Problems
         pb[problems/base.py<br/>Problem interface]
         ttp[problems/ttp.py<br/>instances, template, decoder,<br/>cost, repair]
-        inst[(problems/instances/<br/>NL distance files)]
+        inst[(problems/instances/<br/>NL and LOI distance files)]
         warm[onemax.py, knapsack.py]
     end
     subgraph Reporting
@@ -316,9 +316,9 @@ The pilot runs and the NL8 sensitivity study (test report, Section 6.4) informed
 - **AtMost limits 1 to 3**
   - Implemented: 3 and 2
   - Reason: **TODO:** reason for not testing 1 (time, or 1 forces strict alternation)
-- **League of Ireland instance**
-  - Implemented: **TODO**
-  - Reason: **TODO**
+- **League of Ireland instance with real road distances**
+  - Implemented: Implemented as planned: 10 clubs of the 2026 Premier Division, driving distances between grounds (`LOI10.txt`)
+  - Reason: No change
 - **ITC2021 instance (optional)**
   - Implemented: Not used
   - Reason: Optional; time

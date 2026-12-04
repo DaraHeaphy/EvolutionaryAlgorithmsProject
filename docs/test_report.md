@@ -7,16 +7,18 @@ CS6524 Evolutionary Algorithms, Assignment 02. Dara Heaphy (23369914) and Patric
 ## 1. Summary
 
 We tested a steady-state GA whose circle-method encoding makes every genome a valid
-double round robin. Over 30 seeded runs per configuration on seven benchmark instances:
+double round robin. Over 30 seeded runs per configuration on eight benchmark instances
+(four NL, three CIRC and our own League of Ireland instance):
 
 - **The GA beats random search on every instance except NL4** (where every method finds the
-  optimum) and **beats a hill climber on six of seven instances**, all significant after
+  optimum) and **beats a hill climber on seven of eight instances**, all significant after
   Holm correction.
 - **Crossover made no significant difference on any instance.** The GA with crossover switched
   off performed the same as the full GA. The population helps; recombination, as implemented
   here, does not. This partly supports Verduin et al.'s (2023) claim that the TTP is "too
   constrained for genetic algorithms", even when the encoding guarantees valid children.
-- **Penalty vs repair:** no significant difference; repair costs 3 to 9 times more run time.
+- **Penalty vs repair:** repair is significantly better only on the League of Ireland instance,
+  and costs 3 to 11 times more run time; its repair attempts are not charged to the budget.
 - **Every GA variant ended with a feasible schedule in 100% of runs**, and with the tighter
   AtMost = 2 limit the GA still did, while random search and the hill climber often failed.
 - **Sensitivity (NL8):** reducing the mutation rate makes results significantly worse; the
@@ -77,13 +79,18 @@ double round robin. Over 30 seeded runs per configuration on seven benchmark ins
   - Teams (n): 6 to 10
   - Character: Synthetic: distance = steps around a circle; regular, many ties
   - Best-known source: RobinX (accessed 27 Nov 2026)
+- **League of Ireland**
+  - Instances: LOI10
+  - Teams (n): 10
+  - Character: Our own instance: real road distances between the grounds of the 10 clubs in the 2026 League of Ireland Premier Division; four Dublin clubs 3 to 30 km apart, the rest 35 to 400 km
+  - Best-known source: None: no published results; compared against the baselines
 - **AtMost = 2**
   - Instances: NL6, NL8, CIRC8 with at most 2 consecutive home/away games
   - Teams (n): 6 to 8
   - Character: Tighter constraints: a smaller feasible space
   - Best-known source: None for this variant (standard values are lower bounds)
 
-The genome grows from 16 genes (NL4) to 73 genes (NL10 and CIRC10), so the sets differ in
+The genome grows from 16 genes (NL4) to 73 genes (NL10, CIRC10 and LOI10), so the sets differ in
 dimensionality, distance structure and constraint tightness.
 
 - **Best-known distance**
@@ -94,6 +101,7 @@ dimensionality, distance structure and constraint tightness.
   - CIRC6: 64
   - CIRC8: 132
   - CIRC10: 242
+  - LOI10: none
 - **Evaluation budget (5,000 x n)**
   - NL4: 20,000
   - NL6: 30,000
@@ -102,9 +110,17 @@ dimensionality, distance structure and constraint tightness.
   - CIRC6: 30,000
   - CIRC8: 40,000
   - CIRC10: 50,000
+  - LOI10: 50,000
 
-**TODO:** League of Ireland instance (planned in Assignment 01) included, or listed as a change
-with its reason.
+**League of Ireland instance (LOI10).** Teams, in matrix order: Bohemians (Dalymount Park),
+Derry City (Ryan McBride Brandywell Stadium), Drogheda United (Sullivan and Lambe Park), Dundalk
+(Oriel Park), Galway United (Eamonn Deacy Park), Shamrock Rovers (Tallaght Stadium), Shelbourne
+(Tolka Park), Sligo Rovers (The Showgrounds), St Patrick's Athletic (Richmond Park), Waterford
+(RSC). Clubs and grounds from the 2026 season's Wikipedia page; distances are the fastest
+driving route between grounds, in whole kilometres (**TODO:** mapping site and date). Driving
+distances need not satisfy the triangle inequality: for example, the fastest Tallaght Stadium to
+Tolka Park route uses the M50 (30 km), longer than going via Dalymount Park (16 km). The file is
+`GeneticAlgorithm/problems/instances/LOI10.txt`.
 
 ## 4. Experimental setup
 
@@ -160,55 +176,64 @@ Median best feasible distance over 30 runs (gap to best-known in brackets).
   - GA: 8,276 (0.0%)
   - Hill climber: 8,276 (0.0%)
   - Random search: 8,276 (0.0%)
-  - GA vs hill climber (p, Holm): 0.044, GA better
+  - GA vs hill climber (p, Holm): 0.046, GA better
   - GA vs random search (p, Holm): 1, no difference
 - **NL6**
   - Best-known: 23,916
   - GA: 24,666 (3.1%)
   - Hill climber: 25,674 (7.4%)
   - Random search: 26,380 (10.3%)
-  - GA vs hill climber (p, Holm): 2.2e-5, GA better
-  - GA vs random search (p, Holm): 1.0e-9, GA better
+  - GA vs hill climber (p, Holm): 2.4e-5, GA better
+  - GA vs random search (p, Holm): 1.1e-9, GA better
 - **NL8**
   - Best-known: 39,721
   - GA: 45,144 (13.7%)
   - Hill climber: 46,832 (17.9%)
   - Random search: 51,131 (28.7%)
-  - GA vs hill climber (p, Holm): 1.3e-7, GA better
-  - GA vs random search (p, Holm): 1.0e-9, GA better
+  - GA vs hill climber (p, Holm): 1.4e-7, GA better
+  - GA vs random search (p, Holm): 1.1e-9, GA better
 - **NL10**
   - Best-known: 59,436
   - GA: 71,358 (20.1%)
   - Hill climber: 74,752 (25.8%)
   - Random search: 87,849 (47.8%)
-  - GA vs hill climber (p, Holm): 1.6e-6, GA better
-  - GA vs random search (p, Holm): 1.0e-9, GA better
+  - GA vs hill climber (p, Holm): 1.8e-6, GA better
+  - GA vs random search (p, Holm): 1.1e-9, GA better
 - **CIRC6**
   - Best-known: 64
   - GA: 66 (3.1%)
   - Hill climber: 68 (6.2%)
   - Random search: 72 (12.5%)
-  - GA vs hill climber (p, Holm): 0.46, no difference
-  - GA vs random search (p, Holm): 2.8e-9, GA better
+  - GA vs hill climber (p, Holm): 0.49, no difference
+  - GA vs random search (p, Holm): 3.1e-9, GA better
 - **CIRC8**
   - Best-known: 132
   - GA: 155 (17.4%)
   - Hill climber: 158 (19.7%)
   - Random search: 184 (39.4%)
-  - GA vs hill climber (p, Holm): 0.035, GA better
-  - GA vs random search (p, Holm): 1.0e-9, GA better
+  - GA vs hill climber (p, Holm): 0.037, GA better
+  - GA vs random search (p, Holm): 1.1e-9, GA better
 - **CIRC10**
   - Best-known: 242
   - GA: 304 (25.6%)
   - Hill climber: 314 (29.8%)
   - Random search: 392 (62.0%)
-  - GA vs hill climber (p, Holm): 0.032, GA better
-  - GA vs random search (p, Holm): 1.0e-9, GA better
+  - GA vs hill climber (p, Holm): 0.034, GA better
+  - GA vs random search (p, Holm): 1.1e-9, GA better
+- **LOI10**
+  - Best-known: none
+  - GA: 18,205 km
+  - Hill climber: 19,105 km
+  - Random search: 22,539 km
+  - GA vs hill climber (p, Holm): 2.0e-6, GA better
+  - GA vs random search (p, Holm): 1.1e-9, GA better
 
 On NL4 every GA run reached 8,276; the hill climber did in 16 of 30 runs. Random search also
 reached it in every run: NL4 is small enough that it does not separate the methods.
-Random search failed to find any feasible schedule in 1 of 30 runs on NL10 and on CIRC10;
-every other configuration was feasible in all runs.
+Random search failed to find any feasible schedule in 1 of 30 runs on NL10, CIRC10 and LOI10;
+every other configuration was feasible in all runs. On the League of Ireland instance the GA's
+median season is 900 km (5%) shorter than the hill climber's and 4,300 km (19%) shorter than
+random search's.
 
 ![NL8 convergence](../results/main/convergence_NL8.png)
 
@@ -222,7 +247,7 @@ every other configuration was feasible in all runs.
 - **NL6**
   - GA median: 24,666
   - GA-noX median: 24,872
-  - p (Holm): 0.42
+  - p (Holm): 0.44
   - Verdict: no significant difference
 - **NL8**
   - GA median: 45,144
@@ -247,6 +272,11 @@ every other configuration was feasible in all runs.
 - **CIRC10**
   - GA median: 304
   - GA-noX median: 305
+  - p (Holm): 1
+  - Verdict: no significant difference
+- **LOI10**
+  - GA median: 18,205
+  - GA-noX median: 18,097
   - p (Holm): 1
   - Verdict: no significant difference
 
@@ -275,12 +305,12 @@ can split those combinations up.
 - **NL10**
   - GA (penalty) median: 71,358
   - GA-repair median: 70,156
-  - p (Holm): 0.062
+  - p (Holm): 0.065
   - Mean run time, penalty / repair: 34.3 s / 171.0 s
 - **CIRC6**
   - GA (penalty) median: 66
   - GA-repair median: 66
-  - p (Holm): 0.087
+  - p (Holm): 0.091
   - Mean run time, penalty / repair: 9.9 s / 28.9 s
 - **CIRC8**
   - GA (penalty) median: 155
@@ -292,10 +322,17 @@ can split those combinations up.
   - GA-repair median: 304
   - p (Holm): 1
   - Mean run time, penalty / repair: 14.5 s / 157.3 s
+- **LOI10**
+  - GA (penalty) median: 18,205
+  - GA-repair median: 17,903
+  - p (Holm): 0.034, repair better
+  - Mean run time, penalty / repair: 14.1 s / 151.9 s
 
-No significant difference on any instance. Repair has a lower median on NL6, NL8 and NL10, but
-up to 50 repair attempts per evaluation are not counted against the budget, so repair gets
-extra search for free (Section 8). The penalty version already reaches 100% feasibility.
+Repair is significantly better only on LOI10, and has a lower median on NL6, NL8 and NL10 without
+reaching significance. But up to 50 repair attempts per evaluation are not counted against the
+budget, so repair gets extra search for free (Section 8), and it is 3 to 11 times slower. The
+penalty version already reaches 100% feasibility, so repair's benefit is extra local search,
+not feasibility.
 
 ### 6.4 Sensitivity study (NL8)
 
@@ -500,6 +537,7 @@ From the repository root, with the dependencies installed (see README):
 
 ```
 foreach ($i in "NL4","NL6","NL8","CIRC6","CIRC8","NL10","CIRC10") { python -m GeneticAlgorithm.experiments --instances $i --algorithms GA GA-noX GA-repair GA-memetic HillClimber RandomSearch --budget-per-team 5000 --tag main }
+python -m GeneticAlgorithm.experiments --instances LOI10 --algorithms GA GA-noX GA-repair HillClimber RandomSearch --budget-per-team 5000 --tag main
 ```
 
 Sensitivity study (the default first, then one variant per command):
@@ -534,6 +572,8 @@ Biajoli, F.L. and Lorena, L.A.N. (2006) 'Mirrored traveling tournament problem: 
 Easton, K., Nemhauser, G. and Trick, M. (2001) 'The traveling tournament problem description and benchmarks', *Principles and Practice of Constraint Programming (CP 2001)*, LNCS 2239, Springer, pp. 580-584.
 
 Khelifa, M., Boughaci, D. and Aimeur, E. (2020) 'A new approach based on graph matching and evolutionary approach for sport scheduling problem', *Intelligent Decision Technologies*, 14(4), pp. 565-580.
+
+Wikipedia (2026) *2026 League of Ireland Premier Division*. Available at: https://en.wikipedia.org/wiki/2026_League_of_Ireland_Premier_Division (accessed 4 December 2026).
 
 Van Bulck, D. and Goossens, D. (2023) 'The international timetabling competition on sports timetabling (ITC2021)', *European Journal of Operational Research*, 308(3), pp. 1249-1267.
 
