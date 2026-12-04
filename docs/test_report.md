@@ -1,5 +1,7 @@
 # Test Report: A Genetic Algorithm for the Travelling Tournament Problem
 
+CS6524 Evolutionary Algorithms, Assignment 02. Dara Heaphy (23369914) and Patrick Walsh (23372176).
+
 ## 1. Summary
 
 We tested a steady-state GA whose circle-method encoding makes every genome a valid
@@ -498,7 +500,15 @@ as a share of the 10,000 x n budget):
   (Section 6.2).
 - **The gap is therefore not a budget effect.** It comes from premature convergence of the
   population, from the reach of the circle-method encoding, or both. These experiments cannot
-  separate the two; a diversity measure, restarts, or the direct encoding (future work) would.
+  fully separate the two; a diversity measure, restarts, or the direct encoding (future work) would.
+- **NL6 points to an encoding ceiling.** On NL6 the best run of each GA variant (GA, GA-noX and
+  GA-repair, 90 runs in all, `results/main/`) is exactly the same distance, 24,073, 0.66% above the
+  best-known 23,916. Ten runs reached 24,073 independently (GA 6, GA-noX 2, GA-repair 2), and none
+  went below it. Three variants with different operators and constraint handling stopping at
+  the same value is what we would expect if 24,073 is the best schedule the circle-method family
+  contains for NL6, and the optimum lies outside it. This is evidence, not proof: enumerating
+  the family for NL6, or checking whether the published optimal NL6 schedule can be written as a
+  circle-method schedule, would settle it.
 
 ## 7. Comparison with the literature
 
@@ -567,7 +577,8 @@ practical part of their claim: on the TTP, the population helps but standard cro
 - **Reachability vs convergence:** the circle-method encoding reaches one structural family of
   round robins, so the best-known schedules may be unreachable for larger n. Section 6.6 shows the
   search stagnates, but cannot say how much of the gap is the encoding and how much is premature
-  convergence.
+  convergence. On NL6, every GA variant stopped at the same 24,073 (0.66% above best-known),
+  which suggests the encoding is the limit there (Section 6.6).
 - **Two children per steady-state step** instead of the one presented in Assignment 01; it does
   not change the evaluation count, since both children are scored.
 - **Only one setting per parameter is varied at a time** in the sensitivity study, on one

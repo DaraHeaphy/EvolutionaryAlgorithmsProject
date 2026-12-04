@@ -1,5 +1,7 @@
 # Design Document: A Genetic Algorithm for the Travelling Tournament Problem
 
+CS6524 Evolutionary Algorithms, Assignment 02. Dara Heaphy (23369914) and Patrick Walsh (23372176).
+
 ## 1. Overview
 
 The system is a steady-state genetic algorithm, written from scratch in Python, for the
@@ -135,7 +137,9 @@ a row) and NoRepeat (the round order can place a game next to its return leg).
 the same round, so the encoding reaches one structural family of round robins. For larger n
 the best-known schedules may lie outside it. We accepted this in exchange for validity. With
 double the budget the search did not improve further (test report, Section 6.6), consistent
-with an encoding ceiling, premature convergence, or both.
+with an encoding ceiling, premature convergence, or both. NL6 points to a ceiling: all three
+GA variants (90 runs) bottomed out at exactly the same distance, 24,073, 0.66% above the
+best-known 23,916, which no run reached.
 
 **Alternative rejected:** storing the fixture table directly (any schedule reachable, but random
 tables are almost never valid and standard crossover breaks the pairings, so custom operators
