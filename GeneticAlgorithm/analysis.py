@@ -18,6 +18,7 @@ import csv
 import math
 import statistics
 import sys
+import warnings
 from collections import defaultdict
 from pathlib import Path
 from typing import Dict, List
@@ -80,21 +81,31 @@ def summarise(rows: List[dict]) -> dict:
     }
 
 
+def reference_config(inst: str, groups) -> str:
+    """The plain GA for this instance: "GA" if present, otherwise the GA variant of a
+    labelled batch such as "GA[atmost=2]" (shortest GA config name)."""
+    if (inst, REFERENCE) in groups:
+        return REFERENCE
+    ga = sorted((c for i, c in groups if i == inst and groups[i, c][0]["algorithm"] == "GA"), key=len)
+    return ga[0] if ga else None
+
+
 def significance(groups: Dict[tuple, List[dict]]) -> List[dict]:
     tests = []
     for inst in sorted({i for i, _ in groups}):
-        if (inst, REFERENCE) not in groups:
+        reference = reference_config(inst, groups)
+        if reference is None:
             continue
-        ref = final_distances(groups[inst, REFERENCE])
+        ref = final_distances(groups[inst, reference])
         for (i, config), rows in sorted(groups.items()):
-            if i != inst or config == REFERENCE:
+            if i != inst or config == reference:
                 continue
             other = final_distances(rows)
             if len(set(ref + other)) == 1:
                 stat, p = 0.0, 1.0                 # identical results: nothing to test
             else:
                 stat, p = ranksums(ref, other)
-            tests.append({"instance": inst, "A": REFERENCE, "B": config,
+            tests.append({"instance": inst, "A": reference, "B": config,
                           "median_A": statistics.median(ref), "median_B": statistics.median(other),
                           "statistic": round(float(stat), 3), "p": float(p)})
     for t, p_adj in zip(tests, holm([t["p"] for t in tests])):
@@ -102,7 +113,9 @@ def significance(groups: Dict[tuple, List[dict]]) -> List[dict]:
         if p_adj >= ALPHA:
             t["verdict"] = "no significant difference"
         else:
-            t["verdict"] = f"{t['A']} better" if t["median_A"] < t["median_B"] else f"{t['B']} better"
+            # Direction from the rank-sum statistic (negative = A's results rank lower = better),
+            # not from the medians, which can be equal when one side has a worse tail.
+            t["verdict"] = f"{t['A']} better" if t["statistic"] < 0 else f"{t['B']} better"
         t["p"], t["p_holm"] = f"{t['p']:.3g}", f"{p_adj:.3g}"
     return tests
 
@@ -139,7 +152,9 @@ def plots(out: Path, groups, traces):
         for c in configs:
             curves = [step_curve(by_run[(inst, c, r["seed"])], grid) for r in groups[inst, c]]
             C = np.array(curves)
-            with np.errstate(all="ignore"):
+            with warnings.catch_warnings():
+                # Early grid points where no run is feasible yet give an all-NaN median: expected
+                warnings.simplefilter("ignore", RuntimeWarning)
                 ax.plot(grid, np.nanmedian(C, axis=0), label=c)
                 ax.fill_between(grid, np.nanpercentile(C, 25, axis=0), np.nanpercentile(C, 75, axis=0), alpha=0.15)
         if best_known:
@@ -196,7 +211,7 @@ def analyse(out: Path) -> None:
     (out / "summary.md").write_text(_markdown(summary))
     _write_csv(out / "stats.csv", tests)
     (out / "stats.md").write_text(
-        f"# Wilcoxon rank-sum tests on final best feasible distance ({REFERENCE} vs others)\n\n"
+        "# Wilcoxon rank-sum tests on final best feasible distance (plain GA vs others)\n\n"
         f"Two-sided, Holm-corrected across all {len(tests)} tests; verdict at alpha = {ALPHA}. "
         "Runs with no feasible schedule rank last.\n\n" + _markdown(tests))
     plots(out, groups, _read(out / "traces.csv"))
