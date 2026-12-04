@@ -137,8 +137,13 @@ Tolka Park route uses the M50 (30 km), longer than going via Dalymount Park (16 
   ranks last in the statistical tests.
 - **Statistics:** best, worst, mean, median and standard deviation; feasibility rate; gap to
   best-known = (result - best-known) / best-known; number of runs reaching the best-known value
-  and evaluations needed. Two-sided Wilcoxon rank-sum tests of the GA against every other
-  configuration, Holm-corrected across all tests in a batch, at alpha = 0.05.
+  and evaluations needed. Two-sided Wilcoxon rank-sum tests (Wilcoxon, 1945) of the GA against
+  every other configuration, with the Holm (1979) correction across all tests in a batch, at
+  alpha = 0.05. Non-parametric tests with a Holm correction are the approach recommended for
+  comparing evolutionary algorithms by Derrac et al. (2011), because EA results rarely meet the
+  normality assumption of a t-test. Derrac et al. pair algorithms across many benchmark functions
+  (the signed-rank version); we compare 30 independent runs on one instance at a time, so we use the
+  rank-sum version, which does not assume paired samples.
 - **Environment:** Python 3.13.1, NumPy, SciPy and matplotlib (exact versions in `requirements.txt`);
   Windows laptop with a 13th Gen Intel Core i5, 15 worker processes. Run times in the tables are
   wall-clock seconds per run on this machine.
@@ -605,13 +610,15 @@ Anagnostopoulos, A., Michel, L., Van Hentenryck, P. and Vergados, Y. (2006) 'A s
 
 Biajoli, F.L. and Lorena, L.A.N. (2006) 'Mirrored traveling tournament problem: an evolutionary approach', *IBERAMIA-SBIA 2006*, LNCS 4140, Springer, pp. 208-217.
 
+Derrac, J., Garcia, S., Molina, D. and Herrera, F. (2011) 'A practical tutorial on the use of nonparametric statistical tests as a methodology for comparing evolutionary and swarm intelligence algorithms', *Swarm and Evolutionary Computation*, 1(1), pp. 3-18.
+
 Easton, K., Nemhauser, G. and Trick, M. (2001) 'The traveling tournament problem description and benchmarks', *Principles and Practice of Constraint Programming (CP 2001)*, LNCS 2239, Springer, pp. 580-584.
 
 Google (2026) *Google Maps*. Driving distances between League of Ireland grounds. Available at: https://maps.google.com (accessed 1 December 2026).
 
-Khelifa, M., Boughaci, D. and Aimeur, E. (2020) 'A new approach based on graph matching and evolutionary approach for sport scheduling problem', *Intelligent Decision Technologies*, 14(4), pp. 565-580.
+Holm, S. (1979) 'A simple sequentially rejective multiple test procedure', *Scandinavian Journal of Statistics*, 6(2), pp. 65-70.
 
-Wikipedia (2026) *2026 League of Ireland Premier Division*. Available at: https://en.wikipedia.org/wiki/2026_League_of_Ireland_Premier_Division (accessed 4 December 2026).
+Khelifa, M., Boughaci, D. and Aimeur, E. (2020) 'A new approach based on graph matching and evolutionary approach for sport scheduling problem', *Intelligent Decision Technologies*, 14(4), pp. 565-580.
 
 Van Bulck, D. and Goossens, D. (2023) 'The international timetabling competition on sports timetabling (ITC2021)', *European Journal of Operational Research*, 308(3), pp. 1249-1267.
 
@@ -620,3 +627,7 @@ Van Bulck, D., Goossens, D., Schonberger, J. and Guajardo, M. (2020) 'RobinX: a 
 Van Bulck, D. et al. RobinX travel repository. Available at: https://www.robinxval.ugent.be/RobinX/travelRepo.php (accessed 27 November 2026).
 
 Verduin, K., Thomson, S.L. and van den Berg, D. (2023) 'Too constrained for genetic algorithms, too hard for evolutionary computing: the traveling tournament problem', *Proc. IJCCI 2023 (ECTA)*, SciTePress, pp. 246-257.
+
+Wikipedia (2026) *2026 League of Ireland Premier Division*. Available at: https://en.wikipedia.org/wiki/2026_League_of_Ireland_Premier_Division (accessed 4 December 2026).
+
+Wilcoxon, F. (1945) 'Individual comparisons by ranking methods', *Biometrics Bulletin*, 1(6), pp. 80-83.
