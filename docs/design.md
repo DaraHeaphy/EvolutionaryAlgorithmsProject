@@ -331,10 +331,13 @@ The pilot runs and the NL8 sensitivity study (test report, Section 6.4) informed
 
 ## Appendix A: AI usage declaration
 
-- **1**
-  - Who: Patrick
-- **5**
-  - Who: Dara
+We used Ai to assist us in meeting the dealine for this project in a number of ways. Firstly, for the presentation, we couldn't find a suitable template for a sports/algorithm style presentation, so Claude Opus 5.5 was used to generate the slides, however we filled in the content ourselves. 
+
+For the software part of the project, we used Ai to guide our judgements of certain features/decisions we were unsure about. Take for example our crossover and mutation rates. We consulted Ai (again Opus 5.5) for what it thought would be suitable/unsuitable for this project and why. We took what we had learned in class and from the literature, and got Opus to validate our choices. 
+
+We also got the Ai to implement parts of our code base involving the problems we were trying to solve and the experiments associated with them. It also implemented our ttp tests to verify that our GA was working as intended. 
+
+Once we were satisfied with our project, we did a final check using Ai to ensure that all parts of the brief had been met. 
 
 ## References
 
