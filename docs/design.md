@@ -36,7 +36,7 @@ Constraints: software deadline 4 December 2026; no EA frameworks; two developers
 
 ### Language
 
-Python 3.11. Our week-two GA was already in Python; the code stays short and readable, which
+Python 3.13 (3.13.1 used for the reported results). Our week-two GA was already in Python; the code stays short and readable, which
 matters because both of us must explain all of it; and NumPy, SciPy and matplotlib cover the
 statistics and plots. Python is slow per evaluation (about 0.15 ms for an NL10 schedule), so
 experiments run in parallel processes (Section 9).
@@ -315,7 +315,7 @@ The pilot runs and the NL8 sensitivity study (test report, Section 6.4) informed
   - Reason: Time
 - **AtMost limits 1 to 3**
   - Implemented: 3 and 2
-  - Reason: **TODO:** reason for not testing 1 (time, or 1 forces strict alternation)
+  - Reason: Time: the experiments had to fit before the deadline
 - **League of Ireland instance with real road distances**
   - Implemented: Implemented as planned: 10 clubs of the 2026 Premier Division, driving distances between grounds (`LOI10.txt`)
   - Reason: No change

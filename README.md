@@ -13,7 +13,7 @@ round robin. Only the AtMost and NoRepeat rules can be broken, and these are han
 by a penalty (default) or a greedy repair.
 
 ### Requirements
-Python 3.11, NumPy, SciPy and matplotlib. No EA frameworks are used.
+Python 3.13 (results produced with 3.13.1), NumPy, SciPy and matplotlib; exact versions in `requirements.txt` (`pip install -r requirements.txt`). No EA frameworks are used.
 
 ### Run
 From the repo root:

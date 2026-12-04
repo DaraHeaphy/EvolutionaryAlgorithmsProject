@@ -117,7 +117,7 @@ Derry City (Ryan McBride Brandywell Stadium), Drogheda United (Sullivan and Lamb
 (Oriel Park), Galway United (Eamonn Deacy Park), Shamrock Rovers (Tallaght Stadium), Shelbourne
 (Tolka Park), Sligo Rovers (The Showgrounds), St Patrick's Athletic (Richmond Park), Waterford
 (RSC). Clubs and grounds from the 2026 season's Wikipedia page; distances are the fastest
-driving route between grounds, in whole kilometres (**TODO:** mapping site and date). Driving
+driving route between grounds in whole kilometres, from Google Maps (accessed 1 December 2026). Driving
 distances need not satisfy the triangle inequality: for example, the fastest Tallaght Stadium to
 Tolka Park route uses the M50 (30 km), longer than going via Dalymount Park (16 km). The file is
 `GeneticAlgorithm/problems/instances/LOI10.txt`.
@@ -142,8 +142,9 @@ Tolka Park route uses the M50 (30 km), longer than going via Dalymount Park (16 
   best-known = (result - best-known) / best-known; number of runs reaching the best-known value
   and evaluations needed. Two-sided Wilcoxon rank-sum tests of the GA against every other
   configuration, Holm-corrected across all tests in a batch, at alpha = 0.05.
-- **Environment:** Python 3.11, NumPy, SciPy, matplotlib; Windows laptop, 15 worker processes.
-  **TODO:** CPU model and exact library versions (`pip freeze`).
+- **Environment:** Python 3.13.1, NumPy, SciPy and matplotlib (exact versions in `requirements.txt`);
+  Windows laptop with a 13th Gen Intel Core i5, 15 worker processes. Run times in the tables are
+  wall-clock seconds per run on this machine.
 
 ## 5. Correctness tests
 
@@ -570,6 +571,8 @@ Anagnostopoulos, A., Michel, L., Van Hentenryck, P. and Vergados, Y. (2006) 'A s
 Biajoli, F.L. and Lorena, L.A.N. (2006) 'Mirrored traveling tournament problem: an evolutionary approach', *IBERAMIA-SBIA 2006*, LNCS 4140, Springer, pp. 208-217.
 
 Easton, K., Nemhauser, G. and Trick, M. (2001) 'The traveling tournament problem description and benchmarks', *Principles and Practice of Constraint Programming (CP 2001)*, LNCS 2239, Springer, pp. 580-584.
+
+Google (2026) *Google Maps*. Driving distances between League of Ireland grounds. Available at: https://maps.google.com (accessed 1 December 2026).
 
 Khelifa, M., Boughaci, D. and Aimeur, E. (2020) 'A new approach based on graph matching and evolutionary approach for sport scheduling problem', *Intelligent Decision Technologies*, 14(4), pp. 565-580.
 
