@@ -333,36 +333,8 @@ Claude so far are listed as a starting point; Dara to add his own.
 
 - **1**
   - Who: Patrick
-  - Tool and model: Claude (Opus 5.5), claude.ai
-  - Task: Understanding the presentation material (NP-hardness, circle method, TTSA, statistics)
-  - Prompt (extract): **TODO**
-  - Output (extract): Explanations
-  - Kept / changed / rejected: Used for understanding only
-  - How validated: Checked against lecture notes and papers
-- **2**
-  - Who: Patrick
-  - Tool and model: Claude (Opus 5.5)
-  - Task: First GA engine refactor and operators
-  - Prompt (extract): **TODO**
-  - Output (extract): Code (branch `patrick-old-version`)
-  - Kept / changed / rejected: Rejected: Dara's implementation already existed
-  - How validated: n/a
-- **3**
-  - Who: Patrick
-  - Tool and model: Claude (Opus 5.5)
-  - Task: `tracking.py`, `tests/test_ga_components.py`, `analysis.py`, changes to `experiments.py`, README sections
-  - Prompt (extract): **TODO**
-  - Output (extract): Code
-  - Kept / changed / rejected: Kept; verdict bug found in review and fixed
-  - How validated: 13 new unit tests; tracker tested to score exactly as `TTP.evaluate`; smoke runs; manual check of NL4 verdict
-- **4**
-  - Who: Patrick
-  - Tool and model: Claude (Opus 5.5)
-  - Task: Drafts of the test report and this design document
-  - Prompt (extract): **TODO**
-  - Output (extract): Text
-  - Kept / changed / rejected: **TODO**: edited
-  - How validated: Numbers checked against `results/`
+  - Tool and model: **TODO**
+  - Task: **TODO**
 - **5**
   - Who: Dara
   - Tool and model: **TODO**
