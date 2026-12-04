@@ -1,8 +1,5 @@
 # Test Report: A Genetic Algorithm for the Travelling Tournament Problem
 
-CS6524 Evolutionary Algorithms, Assignment 02. Dara Heaphy (23369914) and Patrick Walsh (23372176).
-
-
 ## 1. Summary
 
 We tested a steady-state GA whose circle-method encoding makes every genome a valid
