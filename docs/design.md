@@ -298,6 +298,9 @@ The pilot runs and the NL8 sensitivity study (test report, Section 6.4) informed
 - **Mutation rate left to pilot runs**
   - Implemented: 1.0, interpreted as the chance of one move per child
   - Reason: Every child changes; values below 1 tested in the sensitivity study
+- **Python 3.11 (slide 13)**
+  - Implemented: Python 3.13 (3.13.1 for the reported results)
+  - Reason: The machine that ran the experiments had 3.13; the code uses no 3.12+ features, and the unit tests also pass on 3.11.9
 - **Python with NumPy and matplotlib only (slide 13)**
   - Implemented: SciPy added
   - Reason: Wilcoxon rank-sum test; general-purpose libraries are permitted

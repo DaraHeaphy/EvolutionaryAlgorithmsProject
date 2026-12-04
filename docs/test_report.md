@@ -152,7 +152,7 @@ Tolka Park route uses the M50 (30 km), longer than going via Dalymount Park (16 
 
 ## 5. Correctness tests
 
-29 unit tests (`python -m unittest discover -s GeneticAlgorithm/tests -t .`), all passing.
+30 unit tests (`python -m unittest discover -s GeneticAlgorithm/tests -t .`), all passing.
 
 - **Circle-method template**: For n = 4 to 16: every position plays once per round; every pair meets exactly once
 - **Decoder**: 200 random genomes on each of NL4, NL6, NL10, CIRC8 all decode to valid double round robins
