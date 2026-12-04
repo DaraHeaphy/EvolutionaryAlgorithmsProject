@@ -28,14 +28,14 @@ python -m GeneticAlgorithm.experiments --tag pilot --analyse-only      # redo ta
 
 The experiment runner runs the GA, the GA without crossover (`GA-noX`), the GA with repair
 (`GA-repair`), a hill climber and random search, each 30 times with seeds `1000 + i`.
-`GA-memetic` can be added with `--algorithms`. Runs are spread over `--workers` processes
+Runs are spread over `--workers` processes
 (default: all cores but one) and each result is saved as soon as it finishes; runs already
 in `results/<tag>/runs.csv` are skipped, so an interrupted batch can be restarted with the
 same command.
 
 Options for the sensitivity study and other variants:
 - `--set key=value` changes one setting (repeatable): `population_size`, `crossover_rate`,
-  `mutation_rate`, `tournament_size`, `local_search_steps`, `penalty_weight`,
+  `mutation_rate`, `tournament_size`, `penalty_weight`,
   `penalty_mult` (multiple of the longest distance; default 4) or `repair_tries`.
 - `--label name` reports the variant as e.g. `GA[mut0.5]`.
 - `--max-streak k` changes the AtMost limit; `--budget-per-team b` sets the budget to b x n.

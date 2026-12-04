@@ -16,8 +16,9 @@ double round robin. Over 30 seeded runs per configuration on eight benchmark ins
   off performed the same as the full GA. The population helps; recombination, as implemented
   here, does not. This partly supports Verduin et al.'s (2023) claim that the TTP is "too
   constrained for genetic algorithms", even when the encoding guarantees valid children.
-- **Penalty vs repair:** repair is significantly better only on the League of Ireland instance,
-  and costs 3 to 11 times more run time; its repair attempts are not charged to the budget.
+- **Penalty vs repair:** repair is significantly better on NL10 and the League of Ireland instance
+  and no different elsewhere; it costs 3 to 11 times more run time, and its repair attempts are not
+  charged to the budget.
 - **Every GA variant ended with a feasible schedule in 100% of runs**, and with the tighter
   AtMost = 2 limit the GA still did, while random search and the hill climber often failed.
 - **Sensitivity (NL8):** reducing the mutation rate makes results significantly worse; the
@@ -158,7 +159,7 @@ Tolka Park route uses the M50 (30 km), longer than going via Dalymount Park (16 
 - **Order crossover**: The worked example ([A B C D], [D C B A] gives [D B C A]); 500 random crossovers give permutations
 - **Uniform, one-point, swap**: Children take genes from both parents; swap changes exactly two positions
 - **Selection**: Tournament and negative tournament pick the best and worst; the worst can never win a 3-way tournament
-- **Engine**: Same seed gives the same run; the evaluation budget is respected exactly (GA, both baselines, memetic step)
+- **Engine**: Same seed gives the same run; the evaluation budget is respected exactly (GA and both baselines)
 - **Feasible tracker**: Scores exactly as the TTP fitness does; its best schedule is feasible; its trace never gets worse
 - **End to end**: The GA reaches the NL4 best-known value; OneMax and knapsack still work
 
@@ -176,57 +177,57 @@ Median best feasible distance over 30 runs (gap to best-known in brackets).
   - GA: 8,276 (0.0%)
   - Hill climber: 8,276 (0.0%)
   - Random search: 8,276 (0.0%)
-  - GA vs hill climber (p, Holm): 0.046, GA better
+  - GA vs hill climber (p, Holm): 0.034, GA better
   - GA vs random search (p, Holm): 1, no difference
 - **NL6**
   - Best-known: 23,916
   - GA: 24,666 (3.1%)
   - Hill climber: 25,674 (7.4%)
   - Random search: 26,380 (10.3%)
-  - GA vs hill climber (p, Holm): 2.4e-5, GA better
-  - GA vs random search (p, Holm): 1.1e-9, GA better
+  - GA vs hill climber (p, Holm): 1.8e-5, GA better
+  - GA vs random search (p, Holm): 9.2e-10, GA better
 - **NL8**
   - Best-known: 39,721
   - GA: 45,144 (13.7%)
   - Hill climber: 46,832 (17.9%)
   - Random search: 51,131 (28.7%)
-  - GA vs hill climber (p, Holm): 1.4e-7, GA better
-  - GA vs random search (p, Holm): 1.1e-9, GA better
+  - GA vs hill climber (p, Holm): 1.1e-7, GA better
+  - GA vs random search (p, Holm): 9.2e-10, GA better
 - **NL10**
   - Best-known: 59,436
   - GA: 71,358 (20.1%)
   - Hill climber: 74,752 (25.8%)
   - Random search: 87,849 (47.8%)
-  - GA vs hill climber (p, Holm): 1.8e-6, GA better
-  - GA vs random search (p, Holm): 1.1e-9, GA better
+  - GA vs hill climber (p, Holm): 1.4e-6, GA better
+  - GA vs random search (p, Holm): 9.2e-10, GA better
 - **CIRC6**
   - Best-known: 64
   - GA: 66 (3.1%)
   - Hill climber: 68 (6.2%)
   - Random search: 72 (12.5%)
-  - GA vs hill climber (p, Holm): 0.49, no difference
-  - GA vs random search (p, Holm): 3.1e-9, GA better
+  - GA vs hill climber (p, Holm): 0.36, no difference
+  - GA vs random search (p, Holm): 2.5e-9, GA better
 - **CIRC8**
   - Best-known: 132
   - GA: 155 (17.4%)
   - Hill climber: 158 (19.7%)
   - Random search: 184 (39.4%)
-  - GA vs hill climber (p, Holm): 0.037, GA better
-  - GA vs random search (p, Holm): 1.1e-9, GA better
+  - GA vs hill climber (p, Holm): 0.027, GA better
+  - GA vs random search (p, Holm): 9.2e-10, GA better
 - **CIRC10**
   - Best-known: 242
   - GA: 304 (25.6%)
   - Hill climber: 314 (29.8%)
   - Random search: 392 (62.0%)
-  - GA vs hill climber (p, Holm): 0.034, GA better
-  - GA vs random search (p, Holm): 1.1e-9, GA better
+  - GA vs hill climber (p, Holm): 0.025, GA better
+  - GA vs random search (p, Holm): 9.2e-10, GA better
 - **LOI10**
   - Best-known: none
   - GA: 18,205 km
   - Hill climber: 19,105 km
   - Random search: 22,539 km
-  - GA vs hill climber (p, Holm): 2.0e-6, GA better
-  - GA vs random search (p, Holm): 1.1e-9, GA better
+  - GA vs hill climber (p, Holm): 1.6e-6, GA better
+  - GA vs random search (p, Holm): 9.2e-10, GA better
 
 On NL4 every GA run reached 8,276; the hill climber did in 16 of 30 runs. Random search also
 reached it in every run: NL4 is small enough that it does not separate the methods.
@@ -247,7 +248,7 @@ random search's.
 - **NL6**
   - GA median: 24,666
   - GA-noX median: 24,872
-  - p (Holm): 0.44
+  - p (Holm): 0.33
   - Verdict: no significant difference
 - **NL8**
   - GA median: 45,144
@@ -305,12 +306,12 @@ can split those combinations up.
 - **NL10**
   - GA (penalty) median: 71,358
   - GA-repair median: 70,156
-  - p (Holm): 0.065
+  - p (Holm): 0.048, repair better
   - Mean run time, penalty / repair: 34.3 s / 171.0 s
 - **CIRC6**
   - GA (penalty) median: 66
   - GA-repair median: 66
-  - p (Holm): 0.091
+  - p (Holm): 0.066
   - Mean run time, penalty / repair: 9.9 s / 28.9 s
 - **CIRC8**
   - GA (penalty) median: 155
@@ -325,11 +326,11 @@ can split those combinations up.
 - **LOI10**
   - GA (penalty) median: 18,205
   - GA-repair median: 17,903
-  - p (Holm): 0.034, repair better
+  - p (Holm): 0.025, repair better
   - Mean run time, penalty / repair: 14.1 s / 151.9 s
 
-Repair is significantly better only on LOI10, and has a lower median on NL6, NL8 and NL10 without
-reaching significance. But up to 50 repair attempts per evaluation are not counted against the
+Repair is significantly better on NL10 and LOI10, the two largest real-distance instances, and has
+a lower median on NL6 and NL8 without reaching significance. But up to 50 repair attempts per evaluation are not counted against the
 budget, so repair gets extra search for free (Section 8), and it is 3 to 11 times slower. The
 penalty version already reaches 100% feasibility, so repair's benefit is extra local search,
 not feasibility.
@@ -575,7 +576,7 @@ practical part of their claim: on the TTP, the population helps but standard cro
 From the repository root, with the dependencies installed (see README):
 
 ```
-foreach ($i in "NL4","NL6","NL8","CIRC6","CIRC8","NL10","CIRC10") { python -m GeneticAlgorithm.experiments --instances $i --algorithms GA GA-noX GA-repair GA-memetic HillClimber RandomSearch --budget-per-team 5000 --tag main }
+foreach ($i in "NL4","NL6","NL8","CIRC6","CIRC8","NL10","CIRC10") { python -m GeneticAlgorithm.experiments --instances $i --algorithms GA GA-noX GA-repair HillClimber RandomSearch --budget-per-team 5000 --tag main }
 python -m GeneticAlgorithm.experiments --instances LOI10 --algorithms GA GA-noX GA-repair HillClimber RandomSearch --budget-per-team 5000 --tag main
 ```
 
@@ -599,8 +600,7 @@ foreach ($i in "NL8","NL10","CIRC8","CIRC10") { python -m GeneticAlgorithm.exper
 ```
 
 Runs already present in `results/<tag>/runs.csv` are skipped; `--analyse-only` rebuilds the
-tables and figures. The main batch also contains `GA-memetic` runs, which were exploratory and
-are not part of the analysis above.
+tables and figures.
 
 ## References
 

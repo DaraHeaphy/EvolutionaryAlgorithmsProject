@@ -223,12 +223,6 @@ gradually and good schedules survive.
   (Lamarckian). Repair attempts are not counted as evaluations, a limitation discussed in the
   test report.
 
-### Optional local search (memetic variant)
-
-`local_search_steps` > 0 applies that many single-move hill-climbing steps to each child, keeping
-a move if it is no worse; each step counts against the budget. Implemented and tested, but not
-part of the final experimental study (Section 10).
-
 ## 7. Termination
 
 A run stops when the evaluation budget is used up, or when the best individual reaches the
@@ -309,7 +303,7 @@ The pilot runs and the NL8 sensitivity study (test report, Section 6.4) informed
   - Reason: Wilcoxon rank-sum test; general-purpose libraries are permitted
 - **Three ablations, including GA vs memetic GA (slide 15)**
   - Implemented: Crossover and penalty vs repair only
-  - Reason: Time; the memetic option is implemented and tested but exploratory runs showed no improvement
+  - Reason: Time; the memetic (GA + local search) variant was dropped
 - **Sensitivity study of mutation rate, w and population size**
   - Implemented: Done on NL8 only, one parameter at a time
   - Reason: Time

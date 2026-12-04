@@ -15,4 +15,3 @@ class Config:
     seed: Optional[int] = None          # set for repeatable runs
     verbose: bool = True
     max_evaluations: Optional[int] = None    # evaluation budget; when set it replaces max_generations
-    local_search_steps: int = 0         # memetic GA: hill-climbing moves applied to each child (0 = plain GA)

@@ -46,16 +46,6 @@ class SteadyStateGA:
         return self.problem.max_fitness
 
     # --- one step ------------------------------------------------------------
-    def local_search(self, child: Individual) -> Individual:
-        """Memetic step: a few first-improvement hill-climbing moves."""
-        for _ in range(self.config.local_search_steps):
-            trial = child.copy()
-            self.problem.mutate(trial.genome, 1.0)
-            self.evaluate(trial)
-            if trial.fitness >= child.fitness:
-                child = trial
-        return child
-
     def make_children(self) -> List[Individual]:
         cfg = self.config
         p1 = tournament(self.population, cfg.tournament_size)
@@ -71,8 +61,6 @@ class SteadyStateGA:
             self.problem.mutate(g, cfg.mutation_rate)
             child = Individual(g)
             self.evaluate(child)
-            if cfg.local_search_steps:
-                child = self.local_search(child)
             children.append(child)
         return children
 

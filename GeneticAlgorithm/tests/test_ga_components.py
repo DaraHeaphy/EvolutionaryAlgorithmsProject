@@ -1,6 +1,6 @@
 # Run from the repo root:  python -m unittest discover -s GeneticAlgorithm/tests -t .
 # Complements test_ttp.py: selection, the remaining operators, baselines,
-# the memetic step's budget accounting and the feasible-schedule tracker.
+# the feasible-schedule tracker and the League of Ireland instance.
 import random
 import unittest
 
@@ -85,17 +85,6 @@ class TestBaselines(unittest.TestCase):
         a = RandomSearch(self.problem, 300, seed=7); a.run()
         b = RandomSearch(self.problem, 300, seed=7); b.run()
         self.assertEqual(a.trace, b.trace)
-
-
-class TestMemetic(unittest.TestCase):
-    def test_local_search_evaluations_count_against_budget(self):
-        problem = TTP(TTPInstance.load("NL6"))
-        problem.max_fitness = None
-        cfg = Config(population_size=20, mutation_rate=1.0, max_evaluations=1000,
-                     local_search_steps=5, seed=8, verbose=False)
-        ga = SteadyStateGA(problem, cfg)
-        ga.run()
-        self.assertEqual(ga.evaluations, 1000)
 
 
 class TestFeasibleTracker(unittest.TestCase):

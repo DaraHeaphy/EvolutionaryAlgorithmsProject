@@ -12,7 +12,7 @@ appended to results/<tag>/runs.csv as soon as it finishes; runs already in that 
 are skipped, so an interrupted batch can simply be started again.
 
 --set key=value changes one setting for this batch (repeatable):
-    GA settings      population_size, crossover_rate, mutation_rate, tournament_size, local_search_steps
+    GA settings      population_size, crossover_rate, mutation_rate, tournament_size
     TTP settings     penalty_weight (absolute), penalty_mult (x longest distance; default 4), repair_tries
 --label names the variant: its results are reported as e.g. "GA[mut0.5]".
 
@@ -38,8 +38,7 @@ from .problems.ttp import TTP, TTPInstance
 from .tracking import FeasibleTracker
 
 ALGORITHMS = ["GA", "GA-noX", "GA-repair", "HillClimber", "RandomSearch"]
-ALL_ALGORITHMS = ALGORITHMS + ["GA-memetic"]
-GA_KEYS = {"population_size", "crossover_rate", "mutation_rate", "tournament_size", "local_search_steps"}
+GA_KEYS = {"population_size", "crossover_rate", "mutation_rate", "tournament_size"}
 TTP_KEYS = {"penalty_weight", "penalty_mult", "repair_tries"}
 
 RUN_FIELDS = ["instance", "algorithm", "config", "seed", "budget", "max_streak", "settings",
@@ -72,8 +71,6 @@ def run_one(job: dict):
         overrides = {k: v for k, v in settings.items() if k in GA_KEYS}
         if algo == "GA-noX":
             overrides["crossover_rate"] = 0.0
-        if algo == "GA-memetic":
-            overrides.setdefault("local_search_steps", 5)
         solver = SteadyStateGA(tracker, ga_config(job["budget"], job["seed"], **overrides))
     elif algo == "HillClimber":
         solver = HillClimber(tracker, job["budget"], job["seed"])
@@ -129,7 +126,7 @@ def append(path: Path, fields, rows):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--instances", nargs="+", default=["NL4", "NL6", "CIRC6"])
-    ap.add_argument("--algorithms", nargs="+", default=ALGORITHMS, choices=ALL_ALGORITHMS)
+    ap.add_argument("--algorithms", nargs="+", default=ALGORITHMS, choices=ALGORITHMS)
     ap.add_argument("--runs", type=int, default=30)
     ap.add_argument("--budget", type=int, default=20000, help="fitness evaluations per run")
     ap.add_argument("--budget-per-team", type=int, help="budget = this x number of teams (overrides --budget)")
