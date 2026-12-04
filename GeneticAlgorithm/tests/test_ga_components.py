@@ -129,5 +129,25 @@ class TestFeasibleTracker(unittest.TestCase):
         self.assertEqual(tracker.evaluations, ga.evaluations)
 
 
+class TestLeagueOfIreland(unittest.TestCase):
+    def test_instance_loads_symmetric_with_no_best_known(self):
+        inst = TTPInstance.load("LOI10")
+        self.assertEqual(inst.n, 10)
+        self.assertIsNone(inst.best_known)
+        for i in range(10):
+            self.assertEqual(inst.D[i][i], 0)
+            for j in range(10):
+                self.assertEqual(inst.D[i][j], inst.D[j][i])
+        self.assertEqual(inst.D[0][6], 3)       # Dalymount Park - Tolka Park
+        self.assertEqual(inst.D[1][9], 400)     # Brandywell - RSC Waterford
+
+    def test_random_genomes_decode_to_valid_double_round_robins(self):
+        from GeneticAlgorithm.tests.test_ttp import assert_valid_drr
+        problem = TTP(TTPInstance.load("LOI10"))
+        random.seed(12)
+        for _ in range(200):
+            assert_valid_drr(self, problem, *problem.decode(problem.random_genome()))
+
+
 if __name__ == "__main__":
     unittest.main()
